@@ -14,14 +14,15 @@ const cleanAmazonPathname = r.pipe(
   toPathname,
 )
 
+const pickSearchParameters = (searchParameters) =>
+  r.pipe(qs.parse, r.pick(searchParameters), qs.stringify)
+
 const cleanQueryString = r.pipe(
-  qs.parse,
-  r.pick(['q']),
-  qs.stringify,
+  pickSearchParameters(['q']),
   r.replace(/%20/g, '+'),
 )
 
-const cleanYoutubeQueryString = r.pipe(qs.parse, r.pick(['v']), qs.stringify)
+const cleanYoutubeQueryString = pickSearchParameters(['v'])
 
 const cleanGmailHash = r.pipe(
   r.replace(/#search\/[^/]+/, '#all'),
