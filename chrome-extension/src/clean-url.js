@@ -21,6 +21,8 @@ const cleanQueryString = r.pipe(
   r.replace(/%20/g, '+'),
 )
 
+const cleanYoutubeQueryString = r.pipe(qs.parse, r.pick(['v']), qs.stringify)
+
 const cleanGmailHash = r.pipe(
   r.replace(/#search\/[^/]+/, '#all'),
   r.replace('#inbox', '#all'),
@@ -34,6 +36,10 @@ const cleanDirtyUrlObject = r.cond([
   [
     (url) => url.hostname.includes('mail.google.com'),
     urlT.over.hash(cleanGmailHash),
+  ],
+  [
+    (url) => url.hostname.includes('youtube.com'),
+    urlT.over.search(cleanYoutubeQueryString),
   ],
   [(url) => r.contains('#:~:text')(url.hash), urlT.clear.hash],
   [(url) => !r.isEmpty(url.search), urlT.over.search(cleanQueryString)],

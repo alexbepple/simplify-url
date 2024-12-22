@@ -29,6 +29,12 @@ it('Keep Google search query intact', () => {
   assertUnchanged('http://google.tld/search?q=foo+bar+baz')
 })
 
+describe('Youtube', () => {
+  it('keep video id', () => {
+    assertUnchanged('https://www.youtube.com/watch?v=o3AMALUTp8o')
+  })
+})
+
 describe('Strip Amazon product URLs to the bones', () => {
   it("use only the URL segment after 'dp'", () => {
     // I know no example with multiple suffix segments
