@@ -5,17 +5,23 @@ import { urlT } from './url-type.js'
 const toPathComponents = r.split('/')
 const toPathname = r.pipe(r.join('/'), r.concat('/'))
 
+const isAmazonProductPathname = r.test(/\/(dp|gp\/product)\//)
 const dropEverythingBeforeDp = r.dropWhile(r.complement(r.equals('dp')))
-const cleanAmazonPathname = r.pipe(
-  r.replace('gp/product', 'dp'),
-  toPathComponents,
-  dropEverythingBeforeDp,
-  r.take(2),
-  toPathname,
+const cleanAmazonPathname = r.when(
+  isAmazonProductPathname,
+  r.pipe(
+    r.replace('gp/product', 'dp'),
+    toPathComponents,
+    dropEverythingBeforeDp,
+    r.take(2),
+    toPathname,
+  ),
 )
 
 const pickSearchParameters = (searchParameters) =>
   r.pipe(qs.parse, r.pick(searchParameters), qs.stringify)
+
+const cleanAmazonQueryString = pickSearchParameters(['orderID'])
 
 const cleanQueryString = r.pipe(
   pickSearchParameters(['q']),
@@ -32,7 +38,10 @@ const cleanGmailHash = r.pipe(
 const cleanDirtyUrlObject = r.cond([
   [
     (url) => url.hostname.includes('amazon'),
-    r.pipe(urlT.over.pathname(cleanAmazonPathname), urlT.clear.search),
+    r.pipe(
+      urlT.over.pathname(cleanAmazonPathname),
+      urlT.over.search(cleanAmazonQueryString),
+    ),
   ],
   [
     (url) => url.hostname.includes('mail.google.com'),

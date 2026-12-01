@@ -64,6 +64,15 @@ describe('Strip Amazon product URLs to the bones', () => {
   })
 })
 
+describe('Amazon order URLs', () => {
+  it('keep order ID, drop tracking', () => {
+    assertClean(
+      'https://www.amazon.de/your-orders/order-details?orderID=028-5299791-2648318&ref=ppx_yo2ov_dt_b_fed_order_details',
+      'https://www.amazon.de/your-orders/order-details?orderID=028-5299791-2648318',
+    )
+  })
+})
+
 describe('Make Gmail URLs stable in time', () => {
   it('replace search interaction', () => {
     assertClean(
