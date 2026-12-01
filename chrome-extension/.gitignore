@@ -3,5 +3,6 @@ yarn-error.log
 
 /dist/background.js
 /dist/rules.json
+/dist/_metadata/
 
 /.idea/
