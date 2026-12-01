@@ -2,5 +2,6 @@
 yarn-error.log
 
 /dist/background.js
+/dist/rules.json
 
 /.idea/

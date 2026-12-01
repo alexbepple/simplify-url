@@ -1,7 +1,22 @@
 {
   "name": "Simplify URL",
-  "version": "0.4",
-  "permissions": ["activeTab", "clipboardWrite", "offscreen"],
+  "version": "0.5",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "offscreen",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "tracking_params",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
   "background": {
     "service_worker": "background.js"
   },
