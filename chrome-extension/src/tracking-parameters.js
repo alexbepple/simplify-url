@@ -33,6 +33,12 @@ export const globalTrackingParameters = [
   'klar_adid',
   'klar_agid',
   'klar_cpid',
+  // Triple Whale, cp. https://kb.triplewhale.com/en/articles/9507673-meta-ads-integration
+  'tw_source',
+  'tw_adid',
+  // Meta ad URL templates, e.g. campaign_id={{campaign.id}}
+  'campaign_id',
+  'ad_id',
 ]
 
 export const amazonTrackingParameters = [

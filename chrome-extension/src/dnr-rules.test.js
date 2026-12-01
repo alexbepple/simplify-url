@@ -29,6 +29,15 @@ describe('Global rule', () => {
       __.is('https://www.bluebrixx.com/de/adventskalender/'),
     )
   })
+  it('removes Triple Whale and Meta ad template params', () => {
+    __.assertThat(
+      applyRule(
+        globalRule,
+        'https://www.diy-malennachzahlen.de/?tw_source=ig&tw_adid=120250895440230610&campaign_id=120249818784080610&ad_id=120250895440230610',
+      ),
+      __.is('https://www.diy-malennachzahlen.de/'),
+    )
+  })
 })
 
 describe('declarativeNetRequest rules', () => {
