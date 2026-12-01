@@ -28,6 +28,11 @@ export const globalTrackingParameters = [
   '_hsmi',
   // Marketo
   'mkt_tok',
+  // Klar, cp. https://help.getklar.com/en/articles/7161450-url-parameters-for-google-ads
+  'klar_source',
+  'klar_adid',
+  'klar_agid',
+  'klar_cpid',
 ]
 
 export const amazonTrackingParameters = [

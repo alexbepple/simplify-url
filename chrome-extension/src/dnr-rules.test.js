@@ -7,6 +7,29 @@ const rules = buildRules()
 const removedParameters = (rule) =>
   rule.action.redirect.transform.queryTransform.removeParams
 const amazonRule = rules.find((rule) => rule.condition.regexFilter)
+const globalRule = rules.find((rule) => !rule.condition.regexFilter)
+
+// Approximates Chrome's queryTransform.removeParams
+const applyRule = (rule, urlString) => {
+  const url = new URL(urlString)
+  for (const parameter of removedParameters(rule)) {
+    url.searchParams.delete(parameter)
+  }
+
+  return url.toString()
+}
+
+describe('Global rule', () => {
+  it('removes Klar params', () => {
+    __.assertThat(
+      applyRule(
+        globalRule,
+        'https://www.bluebrixx.com/de/adventskalender/?klar_source=meta&klar_adid=120251294715480435',
+      ),
+      __.is('https://www.bluebrixx.com/de/adventskalender/'),
+    )
+  })
+})
 
 describe('declarativeNetRequest rules', () => {
   it('have unique IDs', () => {
