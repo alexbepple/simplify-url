@@ -1,12 +1,11 @@
 {
   "name": "Simplify URL",
-  "version": "0.3",
-  "permissions": ["activeTab", "clipboardWrite"],
+  "version": "0.4",
+  "permissions": ["activeTab", "clipboardWrite", "offscreen"],
   "background": {
-    "scripts": ["background.js"],
-    "persistent": false
+    "service_worker": "background.js"
   },
-  "browser_action": {
+  "action": {
     "default_title": "Simplify URL and copy it to clipboard",
     "default_icon": {
       "48": "48px-Edit-clear.svg.png"
@@ -15,5 +14,5 @@
   "icons": {
     "48": "48px-Edit-clear.svg.png"
   },
-  "manifest_version": 2
+  "manifest_version": 3
 }
